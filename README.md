@@ -53,28 +53,54 @@ RRG-Mamba/
 │   └── mimic_cxr/
 │       ├── images/
 │       └── annotation.json
-├── files/                          # CheXpert / multi-label supervision files
-│   └── iu_xray/
-│       └── labels.json
-├── models/                         # Core RRG-Mamba model & classifier definitions
-│   ├── model.py
-│   └── classifier.py
-├── modules/                        # Dataloaders, GDLM, FBL, trainers, and metrics
+├── files/                          # Multi-label supervision files
+│   ├── iu_xray/
+│   │   ├── annotation.json
+│   │   └── labels.json
+│   └── mimic_cxr/
+│       └── labels_all_one.json
+├── models/                         # Core RRG-Mamba model & classifier
+│   ├── classifier.py
+│   └── model.py
+├── modules/                        # Dataloaders, GDLM, MambaIR, FBL, trainers & metrics
+│   ├── Bi_direct_adapter.py
+│   ├── ContraNorm.py
+│   ├── att_model.py
+│   ├── balanced_sampler.py
+│   ├── cam.py
+│   ├── cam_attn_con.py
+│   ├── caption_model.py
 │   ├── dataloaders.py
 │   ├── datasets.py
+│   ├── forebacklearning.py
 │   ├── gdlm.py
+│   ├── logger.py
+│   ├── loss.py
+│   ├── mambair.py
 │   ├── metrics.py
+│   ├── my_encoder_decoder.py
+│   ├── old_forebacklearning.py
+│   ├── optimizers.py
+│   ├── optimizers_rl.py
+│   ├── standard_trans.py
+│   ├── tokenizers.py
 │   ├── trainer.py
 │   ├── utils.py
-│   └── visual_extractor.py
+│   ├── visual_extractor.py
+│   └── weighted_mesloss.py
 ├── pycocoevalcap/                  # BLEU, METEOR, ROUGE-L, and CIDEr evaluators
-│   └── meteor/
-│       ├── data/
-│       │   └── paraphrase-en.gz
-│       ├── meteor-1.5.jar
-│       └── meteor.py
-├── swintrans/                      # Swin backbone utilities
-├── vit/                            # Vision Transformer utilities
+│   ├── bleu/
+│   ├── cider/
+│   ├── meteor/
+│   │   ├── data/
+│   │   │   └── paraphrase-en.gz
+│   │   ├── meteor-1.5.jar
+│   │   └── meteor.py
+│   ├── rouge/
+│   ├── tokenizer/
+│   └── eval.py
+├── swintrans/                      # Swin Transformer backbone (from CAMANet)
+├── vit/                            # Vision Transformer backbone (from CAMANet)
 ├── config_swin.py                  # Swin config parser
 ├── main.py                         # Main training & evaluation entry point
 ├── run_iu.sh                       # Training script for IU X-Ray
