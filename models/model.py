@@ -8,7 +8,7 @@ from modules.standard_trans import EncoderDecoder as st_trans
 from modules.cam_attn_con import  CamAttnCon
 from modules.my_encoder_decoder import LayerNorm
 from modules.old_forebacklearning import ForeBackLearning
-from RRG-Mamba import GDLM
+from modules.gdlm import GDLM
 class R2GenModel(nn.Module):
     def __init__(self, args, tokenizer, logger = None, config = None):
         super(R2GenModel, self).__init__()
@@ -26,7 +26,7 @@ class R2GenModel(nn.Module):
                    img_size = 224,        # 输入图片的大小
                      patch_size = 4,        # Patch大小
                      in_chans = 3,          # 输入图片的通道数（RGB）
-                     num_classes = 1024,   # 分类数量
+                     num_classes = self.visual_extractor.num_features,   # 分类数量
                      embed_dim = 96,        # 嵌入维度
                  depths = [ 3, 6, 21, 6 ], # 各层的深度  Base:  Tiny [ 2, 4, 8, 4 ]  Small [ 3, 6, 21, 6 ]
                  num_heads =  [ 2, 4, 8, 16 ]  # 各层的注意力头数 Base:[ 3, 6, 12, 24 ]  Tiny   [ 2, 4, 8, 16 ] Small[ 2, 4, 8, 16 ]
@@ -63,13 +63,14 @@ class R2GenModel(nn.Module):
             
             patch_feats, gbl_feats, logits, cams = self.visual_extractor(images)
 
-             m_feats_1 = self.Mamba(images[:, 0])
-             m_feats_2 = self.Mamba(images[:, 1])
-            
-             m_feats = torch.mean(torch.cat((m_feats_1.unsqueeze(1), m_feats_2.unsqueeze(1)), dim=1), dim=1)
-       
-             gbl_feats = gbl_feats + m_feats
-
+            if images.ndim == 5:  # iu_xray: (B, 2, C, H, W)
+                m_feats_1 = self.Mamba(images[:, 0])
+                m_feats_2 = self.Mamba(images[:, 1])
+                m_feats = 0.5 * (m_feats_1 + m_feats_2)
+            else:                 # mimic_cxr: (B, C, H, W)
+                m_feats = self.Mamba(images)
+                
+            gbl_feats = gbl_feats + m_feats
             
             #if self.fbl and labels is not None:
             if self.fbl:

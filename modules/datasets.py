@@ -21,7 +21,7 @@ class BaseDataset(Dataset):
         self.image_dir = os.path.join(args.data_dir, args.dataset_name,  'images')
         self.ann_path = os.path.join(args.data_dir, args.dataset_name, 'annotation.json')
         self.ann = json.loads(open(self.ann_path, 'r').read())
-        self.labels_path = os.path.join(args.data_dir, args.dataset_name, args.label_path)
+        self.labels_path = args.label_path if os.path.exists(args.label_path) else os.path.join(args.data_dir, args.dataset_name, args.label_path)
         self.labels = json.loads(open(self.labels_path, 'r').read())
 
         self.examples = self.ann[self.split]
@@ -41,7 +41,6 @@ class BaseDataset(Dataset):
 
     def __len__(self):
         return len(self.examples)
-
 
 class IuxrayMultiImageDataset(BaseDataset):
     def __getitem__(self, idx):

@@ -11,6 +11,8 @@ from torch.nn import CrossEntropyLoss, Dropout, Softmax, Linear, Conv2d, LayerNo
 import matplotlib.pyplot as plt
 from torchcam.utils import overlay_mask
 from torchvision import transforms
+from modules.cam import CAM
+from modules.mambair import MambaIR
 
 class VisualExtractor(nn.Module):
     def __init__(self, args, logger = None, config = None, n_classes = 14):
@@ -37,6 +39,7 @@ class VisualExtractor(nn.Module):
             modules = list(model.children())[:-2]
             self.model = nn.Sequential(*modules)
         elif args.ve_name.lower().startswith('vit'):
+            self.mambaIR = MambaIR(dim=self.num_features)
             config = CONFIGS[args.ve_name]
             self.model = VisionTransformer(config, args.img_size, zero_head=True, num_classes=n_classes)
             self.model.load_from(np.load(args.pretrained))

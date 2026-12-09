@@ -75,7 +75,7 @@ class R2DataLoader(DataLoader):
                     'drop_last': self.drop_last,
                     #'collate_fn': self.collate_fn,
                     # 'prefetch_factor': self.batch_size // self.num_workers * 2
-                    'prefetch_factor': 2
+                    'prefetch_factor': 2 if self.num_workers > 0 else None
                     
                 }
             else:
@@ -89,7 +89,7 @@ class R2DataLoader(DataLoader):
                     'drop_last': self.drop_last,
                     #'collate_fn': self.collate_fn,
                     # 'prefetch_factor': self.batch_size // self.num_workers * 2
-                    'prefetch_factor': 2
+                    'prefetch_factor': 2 if self.num_workers > 0 else None
                     
                 }
 
@@ -104,7 +104,7 @@ class R2DataLoader(DataLoader):
                 'pin_memory': True,
                 'drop_last': self.drop_last,
                 # 'prefetch_factor': self.batch_size // self.num_workers * 2
-                'prefetch_factor': 2
+                'prefetch_factor': 2 if self.num_workers > 0 else None
                 
             }
 

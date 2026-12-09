@@ -31,7 +31,7 @@ class Classifier(nn.Module):
             # self.model.layers = self.model.layers[:-1]
             # print(self.model.layers)
             # self.model.num_layers = self.model.num_layers - 1
-            # self.model.num_features = int(self.model.embed_dim * 2 ** (self.model.num_layers - 1))
+            # self.model.num_features = int(self.model. * 2 ** (self.model.num_layers - 1))
             self.num_features = self.model.num_features
         elif args.ve_name.lower().startswith('resnet101'):
             model = getattr(models, args.ve_name)(pretrained=True)
